@@ -129,7 +129,7 @@ fun GKMasterApp() {
                 ) {
 
                     Text(
-                        "GK MASTER",
+                        "Laxman's GK",
                         fontSize = 30.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF17365D)
