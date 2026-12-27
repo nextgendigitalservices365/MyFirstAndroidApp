@@ -16,6 +16,27 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Check XML files
+        run: |
+          echo "Searching for XML files..."
+          find . -type f -name "*.xml" -print
+
+          echo "Checking XML declarations..."
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          for file in pathlib.Path(".").rglob("*.xml"):
+              content = file.read_text(encoding="utf-8-sig")
+              declarations = list(re.finditer(r'<\?xml\b', content))
+              if len(declarations) > 1:
+                  print("DUPLICATE XML DECLARATION:", file)
+              if declarations and content[:declarations[0].start()].strip():
+                  print("TEXT BEFORE XML DECLARATION:", file)
+
+          print("XML declaration check complete.")
+          PY
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -29,6 +50,7 @@ jobs:
 
       - name: Build Android APK
         run: gradle assembleDebug --stacktrace --info
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
