@@ -20,7 +20,7 @@ class MainActivity : Activity() {
         layout.setPadding(30, 30, 30, 30)
 
         val text = TextView(this)
-        text.text = "Hello, Android!"
+        text.text = "Hello, Laxman!"
         text.textSize = 28f
         text.setTextColor(Color.BLACK)
 
