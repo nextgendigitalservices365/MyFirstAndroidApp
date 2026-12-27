@@ -297,11 +297,16 @@ fun QuestionCard(question: GKQuestion) {
                 onClick = {
                     showAnswer.value = !showAnswer.value
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.wrapContentWidth(),
+                contentPadding = PaddingValues(
+                    horizontal = 12.dp,
+                    vertical = 4.dp
+                    )
             ) {
                 Text(
                     if (showAnswer.value) "Hide Answer"
-                    else "Show Answer"
+                    else "Show Answer",
+                    fontSize = 12.sp
                 )
             }
 
