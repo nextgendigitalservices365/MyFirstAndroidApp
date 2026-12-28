@@ -301,14 +301,21 @@ fun QuestionCard(question: GKQuestion) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+            ) {
             Button(
                 onClick = {
                     showAnswer.value = !showAnswer.value
                 },
-                modifier = Modifier.wrapContentWidth(),
+                modifier = Modifier.defaultMinSize(
+                    minWidth = 1.dp,
+                    minHeight = 1.dp
+                    ),
                 contentPadding = PaddingValues(
-                    horizontal = 12.dp,
-                    vertical = 4.dp
+                    horizontal = 8.dp,
+                    vertical = 2.dp
                     ),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFADD8E6),
@@ -316,9 +323,9 @@ fun QuestionCard(question: GKQuestion) {
                     )
             ) {
                 Text(
-                    if (showAnswer.value) "Hide Answer"
-                    else "Show Answer",
-                    fontSize = 12.sp
+                    if (showAnswer.value) "Hide"
+                    else "Answer",
+                    fontSize = 10.sp
                 )
             }
 
@@ -328,7 +335,7 @@ fun QuestionCard(question: GKQuestion) {
 
                 Text(
                     "Answer: ${question.answer}",
-                    fontSize = 15.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF16834A)
                 )
