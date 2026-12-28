@@ -113,11 +113,10 @@ fun GKMasterApp() {
     var selectedChapter by remember {
         mutableStateOf<Chapter?>(null)
     }
-    BackHandler {
+    BackHandler(enabled = true) {
+        android.util.Log.d("GKMaster", "Back button pressed")
     if (selectedChapter != null) {
         selectedChapter = null
-    } else {
-        // Stay on the chapter screen.
     }
 }
     
