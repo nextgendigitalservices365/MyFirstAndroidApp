@@ -300,32 +300,33 @@ fun QuestionCard(question: GKQuestion) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
             ) {
-            Button(
-                onClick = {
-                    showAnswer.value = !showAnswer.value
-                },
-                modifier = Modifier.defaultMinSize(
-                    minWidth = 1.dp,
-                    minHeight = 1.dp
+                Button(
+                    onClick = {
+                        showAnswer.value = !showAnswer.value
+                    },
+                    modifier = Modifier.defaultMinSize(
+                        minWidth = 1.dp,
+                        minHeight = 1.dp
                     ),
-                contentPadding = PaddingValues(
-                    horizontal = 8.dp,
-                    vertical = 2.dp
+                    contentPadding = PaddingValues(
+                        horizontal = 8.dp,
+                        vertical = 2.dp
                     ),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFADD8E6),
-                    contentColor = Color(0xFF17365D)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFADD8E6),
+                        contentColor = Color(0xFF17365D)
                     )
-            ) {
-                Text(
-                    if (showAnswer.value) "Hide"
-                    else "Answer",
-                    fontSize = 10.sp
-                )
+                ) {
+                    Text(
+                        if (showAnswer.value) "Hide"
+                        else "Answer",
+                        fontSize = 10.sp
+                    )
+                }
             }
 
             if (showAnswer.value) {
@@ -342,3 +343,4 @@ fun QuestionCard(question: GKQuestion) {
         }
     }
 }
+
