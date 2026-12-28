@@ -113,10 +113,8 @@ fun GKMasterApp() {
     var selectedChapter by remember {
         mutableStateOf<Chapter?>(null)
     }
-    BackHandler(enabled = true) {
-        android.util.Log.d("GKMaster", "Back button pressed")
-    if (selectedChapter != null) {
-        selectedChapter = null
+    BackHandler(enabled = selectedChapter != null) {
+    selectedChapter = null
     }
 }
     
@@ -233,12 +231,12 @@ fun GKMasterApp() {
                         .padding(20.dp)
                 ) {
 
-                    Button(
+                    TextButton(
                         onClick = {
                             selectedChapter = null
                         }
                     ) {
-                        Text("←Back")
+                        Text("Back")
                     }
 
                     Spacer(modifier = Modifier.height(15.dp))
