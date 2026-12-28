@@ -138,7 +138,7 @@ fun GKMasterApp() {
 
                     Text(
                         "Laxman's GK",
-                        fontSize = 30.sp,
+                        fontSize = 40.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF17365D)
                     )
@@ -239,7 +239,7 @@ fun GKMasterApp() {
                             selectedChapter = null
                         }
                     ) {
-                        Text("← Back to Chapters")
+                        Text("←Back")
                     }
 
                     Spacer(modifier = Modifier.height(15.dp))
@@ -309,6 +309,10 @@ fun QuestionCard(question: GKQuestion) {
                 contentPadding = PaddingValues(
                     horizontal = 12.dp,
                     vertical = 4.dp
+                    ),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFADD8E6),
+                    contentColor = Color(0xFF17365D)
                     )
             ) {
                 Text(
