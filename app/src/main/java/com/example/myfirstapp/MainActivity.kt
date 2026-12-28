@@ -1,9 +1,11 @@
 package com.example.myfirstapp
 
 import android.os.Bundle
+import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -113,9 +115,14 @@ fun GKMasterApp() {
     var selectedChapter by remember {
         mutableStateOf<Chapter?>(null)
     }
-    BackHandler(enabled = selectedChapter != null) {
-    selectedChapter = null
-    }
+    val activity = LocalContext.current as? Activity
+    BackHandler {
+        if (selectedChapter != null) {
+            selectedChapter = null
+            } else {
+            activity?.finish()
+            }
+        }
     
     MaterialTheme {
 
