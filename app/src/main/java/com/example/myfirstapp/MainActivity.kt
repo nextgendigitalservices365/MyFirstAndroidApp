@@ -116,7 +116,6 @@ fun GKMasterApp() {
     BackHandler(enabled = selectedChapter != null) {
     selectedChapter = null
     }
-}
     
     MaterialTheme {
 
