@@ -45,7 +45,7 @@ fun GKMasterApp() {
     val chapters = listOf(
 
         Chapter(1, "General Knowledge", listOf(
-            GKQuestion("What is the capital of Nepal?", "Kathmandu"),
+            GKQuestion("What is the capital of Nepal?", "Kathmandu काठमाडौं"),
             GKQuestion("What is the national flower of Nepal?", "Rhododendron"),
             GKQuestion("What is the national animal of Nepal?", "Cow"),
             GKQuestion("What is the currency of Nepal?", "Nepalese Rupee"),
