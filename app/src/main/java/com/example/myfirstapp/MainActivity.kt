@@ -113,9 +113,13 @@ fun GKMasterApp() {
     var selectedChapter by remember {
         mutableStateOf<Chapter?>(null)
     }
-    BackHandler(enabled = selectedChapter != null) {
-    selectedChapter = null
+    BackHandler {
+    if (selectedChapter != null) {
+        selectedChapter = null
+    } else {
+        // Stay on the chapter screen.
     }
+}
     
     MaterialTheme {
 
