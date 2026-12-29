@@ -30,96 +30,121 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-data class GKQuestion(
-    val question: String,
-    val answer: String
-)
+data class GKQuestion(val question: String, val answer: String)
 
-data class Chapter(
-    val number: Int,
-    val title: String,
-    val questions: List<GKQuestion>
-)
+data class Topic(val title: String, val questions: List<GKQuestion>)
+
+data class Chapter(val number: Int, val title: String, val topics: List<Topic>)
 
 private val chapters = listOf(
     Chapter(1, "General Knowledge", listOf(
-        GKQuestion("What is the capital of Nepal?", "Kathmandu काठमाडौं"),
-        GKQuestion("What is the national flower of Nepal?", "Rhododendron"),
-        GKQuestion("What is the national animal of Nepal?", "Cow"),
-        GKQuestion("What is the currency of Nepal?", "Nepalese Rupee"),
-        GKQuestion("Which is the largest ocean?", "Pacific Ocean"),
-        GKQuestion("How many continents are there?", "Seven"),
-        GKQuestion("Which planet is known as the Red Planet?", "Mars"),
-        GKQuestion("What is the largest mammal?", "Blue Whale"),
-        GKQuestion("Which country is known as the Land of the Rising Sun?", "Japan"),
-        GKQuestion("What is the national bird of Nepal?", "Danphe")
+        Topic("Nepal Basics", listOf(
+            GKQuestion("What is the capital of Nepal?", "Kathmandu काठमाडौं"),
+            GKQuestion("What is the national flower of Nepal?", "Rhododendron"),
+            GKQuestion("What is the national animal of Nepal?", "Cow"),
+            GKQuestion("What is the currency of Nepal?", "Nepalese Rupee"),
+            GKQuestion("What is the national bird of Nepal?", "Danphe")
+        )),
+        Topic("World Basics", listOf(
+            GKQuestion("Which is the largest ocean?", "Pacific Ocean"),
+            GKQuestion("How many continents are there?", "Seven"),
+            GKQuestion("Which planet is known as the Red Planet?", "Mars"),
+            GKQuestion("What is the largest mammal?", "Blue Whale"),
+            GKQuestion("Which country is known as the Land of the Rising Sun?", "Japan")
+        ))
     )),
     Chapter(2, "History", listOf(
-        GKQuestion("Who was the first President of Nepal?", "Ram Baran Yadav"),
-        GKQuestion("When was the United Nations established?", "1945"),
-        GKQuestion("Who discovered America in 1492?", "Christopher Columbus"),
-        GKQuestion("Who was the first man to walk on the Moon?", "Neil Armstrong"),
-        GKQuestion("Where did the Industrial Revolution begin?", "Great Britain"),
-        GKQuestion("Who was known as the Iron Man of India?", "Sardar Vallabhbhai Patel"),
-        GKQuestion("Who founded the Maurya Empire?", "Chandragupta Maurya"),
-        GKQuestion("When did World War II end?", "1945"),
-        GKQuestion("Who was the first Prime Minister (Mukhtiyar) of Nepal?", "Bhimsen Thapa"),
-        GKQuestion("Which ancient civilization developed in Egypt?", "Ancient Egyptian Civilization")
+        Topic("Nepal and India", listOf(
+            GKQuestion("Who was the first President of Nepal?", "Ram Baran Yadav"),
+            GKQuestion("Who was the first Prime Minister (Mukhtiyar) of Nepal?", "Bhimsen Thapa"),
+            GKQuestion("Who was known as the Iron Man of India?", "Sardar Vallabhbhai Patel"),
+            GKQuestion("Who founded the Maurya Empire?", "Chandragupta Maurya")
+        )),
+        Topic("World History", listOf(
+            GKQuestion("When was the United Nations established?", "1945"),
+            GKQuestion("Who discovered America in 1492?", "Christopher Columbus"),
+            GKQuestion("Who was the first man to walk on the Moon?", "Neil Armstrong"),
+            GKQuestion("Where did the Industrial Revolution begin?", "Great Britain"),
+            GKQuestion("When did World War II end?", "1945"),
+            GKQuestion("Which ancient civilization developed in Egypt?", "Ancient Egyptian Civilization")
+        ))
     )),
     Chapter(3, "Geography", listOf(
-        GKQuestion("Which is the highest mountain in the world?", "Mount Everest"),
-        GKQuestion("Which is the largest continent?", "Asia"),
-        GKQuestion("Which is the smallest continent?", "Australia"),
-        GKQuestion("Which is the longest river in the world?", "Nile River"),
-        GKQuestion("Which is the largest hot desert in the world?", "Sahara"),
-        GKQuestion("What is the capital of Japan?", "Tokyo"),
-        GKQuestion("How many oceans are there?", "Five"),
-        GKQuestion("Which country has the largest population?", "India"),
-        GKQuestion("Which is the deepest ocean?", "Pacific Ocean"),
-        GKQuestion("On which continent is Nepal located?", "Asia")
+        Topic("Land and Water", listOf(
+            GKQuestion("Which is the highest mountain in the world?", "Mount Everest"),
+            GKQuestion("Which is the longest river in the world?", "Nile River"),
+            GKQuestion("Which is the largest hot desert in the world?", "Sahara"),
+            GKQuestion("How many oceans are there?", "Five"),
+            GKQuestion("Which is the deepest ocean?", "Pacific Ocean")
+        )),
+        Topic("Continents and Countries", listOf(
+            GKQuestion("Which is the largest continent?", "Asia"),
+            GKQuestion("Which is the smallest continent?", "Australia"),
+            GKQuestion("What is the capital of Japan?", "Tokyo"),
+            GKQuestion("Which country has the largest population?", "India"),
+            GKQuestion("On which continent is Nepal located?", "Asia")
+        ))
     )),
     Chapter(4, "Science", listOf(
-        GKQuestion("What is the chemical symbol for water?", "H2O"),
-        GKQuestion("Which gas do plants absorb?", "Carbon dioxide"),
-        GKQuestion("What is the center of an atom called?", "Nucleus"),
-        GKQuestion("Which planet is closest to the Sun?", "Mercury"),
-        GKQuestion("What is the human body's largest organ?", "Skin"),
-        GKQuestion("How many bones are in an adult human body?", "206"),
-        GKQuestion("Which vitamin is produced by sunlight exposure?", "Vitamin D"),
-        GKQuestion("What is the boiling point of water at sea level?", "100°C"),
-        GKQuestion("Which organ pumps blood?", "Heart"),
-        GKQuestion("What force pulls objects toward Earth?", "Gravity")
+        Topic("Life Science", listOf(
+            GKQuestion("Which gas do plants absorb?", "Carbon dioxide"),
+            GKQuestion("What is the human body's largest organ?", "Skin"),
+            GKQuestion("How many bones are in an adult human body?", "206"),
+            GKQuestion("Which vitamin is produced by sunlight exposure?", "Vitamin D"),
+            GKQuestion("Which organ pumps blood?", "Heart")
+        )),
+        Topic("Physical Science", listOf(
+            GKQuestion("What is the chemical symbol for water?", "H2O"),
+            GKQuestion("What is the center of an atom called?", "Nucleus"),
+            GKQuestion("Which planet is closest to the Sun?", "Mercury"),
+            GKQuestion("What is the boiling point of water at sea level?", "100°C"),
+            GKQuestion("What force pulls objects toward Earth?", "Gravity")
+        ))
     )),
     Chapter(5, "Current Affairs", listOf(
-        GKQuestion("Where is the headquarters of the United Nations?", "New York, USA"),
-        GKQuestion("Where is the headquarters of WHO?", "Geneva, Switzerland"),
-        GKQuestion("Where is the headquarters of UNESCO?", "Paris, France"),
-        GKQuestion("How many Sustainable Development Goals are there?", "17"),
-        GKQuestion("Which organization publishes the World Economic Outlook?", "IMF"),
-        GKQuestion("What does SAARC stand for?", "South Asian Association for Regional Cooperation"),
-        GKQuestion("Where is the headquarters of the World Bank?", "Washington, D.C."),
-        GKQuestion("Which organization manages international civil aviation standards?", "ICAO"),
-        GKQuestion("What does GDP stand for?", "Gross Domestic Product"),
-        GKQuestion("Where is the headquarters of the Asian Development Bank?", "Manila, Philippines")
+        Topic("Headquarters", listOf(
+            GKQuestion("Where is the headquarters of the United Nations?", "New York, USA"),
+            GKQuestion("Where is the headquarters of WHO?", "Geneva, Switzerland"),
+            GKQuestion("Where is the headquarters of UNESCO?", "Paris, France"),
+            GKQuestion("Where is the headquarters of the World Bank?", "Washington, D.C."),
+            GKQuestion("Where is the headquarters of the Asian Development Bank?", "Manila, Philippines")
+        )),
+        Topic("Organizations and Terms", listOf(
+            GKQuestion("How many Sustainable Development Goals are there?", "17"),
+            GKQuestion("Which organization publishes the World Economic Outlook?", "IMF"),
+            GKQuestion("What does SAARC stand for?", "South Asian Association for Regional Cooperation"),
+            GKQuestion("Which organization manages international civil aviation standards?", "ICAO"),
+            GKQuestion("What does GDP stand for?", "Gross Domestic Product")
+        ))
     ))
 )
+
+private val NavyColor = Color(0xFF17365D)
+private val BgColor = Color(0xFFF3F6FB)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GKMasterApp() {
-    var selectedNumber by rememberSaveable { mutableStateOf<Int?>(null) }
-    val chapter = chapters.find { it.number == selectedNumber }
+    var chapterNumber by rememberSaveable { mutableStateOf<Int?>(null) }
+    var topicTitle by rememberSaveable { mutableStateOf<String?>(null) }
 
-    BackHandler(enabled = chapter != null) { selectedNumber = null }
+    val chapter = chapters.find { it.number == chapterNumber }
+    val topic = chapter?.topics?.find { it.title == topicTitle }
+
+    fun goBack() {
+        if (topic != null) topicTitle = null else chapterNumber = null
+    }
+
+    BackHandler(enabled = chapter != null) { goBack() }
 
     MaterialTheme {
         Scaffold(
-            containerColor = Color(0xFFF3F6FB),
+            containerColor = BgColor,
             topBar = {
                 TopAppBar(
                     title = {
                         Text(
-                            chapter?.title ?: "Laxman's GK",
+                            topic?.title ?: chapter?.title ?: "Laxman's GK",
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -127,29 +152,55 @@ fun GKMasterApp() {
                     },
                     navigationIcon = {
                         if (chapter != null) {
-                            IconButton(onClick = { selectedNumber = null }) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Back"
-                                )
+                            IconButton(onClick = { goBack() }) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color(0xFFF3F6FB),
-                        titleContentColor = Color(0xFF17365D),
-                        navigationIconContentColor = Color(0xFF17365D)
+                        containerColor = BgColor,
+                        titleContentColor = NavyColor,
+                        navigationIconContentColor = NavyColor
                     )
                 )
             }
         ) { innerPadding ->
             Box(Modifier.padding(innerPadding).fillMaxSize()) {
-                if (chapter == null) {
-                    ChapterList(onSelect = { selectedNumber = it.number })
-                } else {
-                    QuestionList(chapter)
+                when {
+                    chapter == null -> ChapterList(onSelect = { chapterNumber = it.number })
+                    topic == null -> TopicList(chapter, onSelect = { topicTitle = it.title })
+                    else -> QuestionList(topic)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ListRowCard(
+    badge: String,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable { onClick() },
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(45.dp).background(Color(0xFFE2EDFF), RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(badge, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = NavyColor)
+            }
+            Spacer(Modifier.width(15.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, fontWeight = FontWeight.Bold)
+                Text(subtitle, color = Color.Gray, fontSize = 13.sp)
+            }
+            Text("›", fontSize = 28.sp, color = NavyColor)
         }
     }
 }
@@ -164,50 +215,45 @@ private fun ChapterList(onSelect: (Chapter) -> Unit) {
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(chapters, key = { it.number }) { chapter ->
-                Card(
-                    modifier = Modifier.fillMaxWidth().clickable { onSelect(chapter) },
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
-                ) {
-                    Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier
-                                .size(45.dp)
-                                .background(Color(0xFFE2EDFF), RoundedCornerShape(12.dp)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                "${chapter.number}",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF17365D)
-                            )
-                        }
-                        Spacer(Modifier.width(15.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(chapter.title, fontWeight = FontWeight.Bold)
-                            Text(
-                                "${chapter.questions.size} Questions",
-                                color = Color.Gray,
-                                fontSize = 13.sp
-                            )
-                        }
-                        Text("›", fontSize = 28.sp, color = Color(0xFF17365D))
-                    }
-                }
+                val total = chapter.topics.sumOf { it.questions.size }
+                ListRowCard(
+                    badge = "${chapter.number}",
+                    title = chapter.title,
+                    subtitle = "${chapter.topics.size} Topics • $total Questions",
+                    onClick = { onSelect(chapter) }
+                )
             }
         }
     }
 }
 
 @Composable
-private fun QuestionList(chapter: Chapter) {
+private fun TopicList(chapter: Chapter, onSelect: (Topic) -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        Text("${chapter.questions.size} General Knowledge Questions", color = Color.Gray)
+        Text("Choose a Topic", fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(15.dp))
+
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(chapter.topics, key = { it.title }) { topic ->
+                ListRowCard(
+                    badge = "${chapter.topics.indexOf(topic) + 1}",
+                    title = topic.title,
+                    subtitle = "${topic.questions.size} Questions",
+                    onClick = { onSelect(topic) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuestionList(topic: Topic) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+        Text("${topic.questions.size} Questions", color = Color.Gray)
         Spacer(Modifier.height(15.dp))
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            items(chapter.questions, key = { it.question }) { QuestionCard(it) }
+            items(topic.questions, key = { it.question }) { QuestionCard(it) }
         }
     }
 }
@@ -232,7 +278,7 @@ fun QuestionCard(question: GKQuestion) {
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFADD8E6),
-                        contentColor = Color(0xFF17365D)
+                        contentColor = NavyColor
                     )
                 ) {
                     Text(if (showAnswer) "Hide" else "Answer", fontSize = 12.sp)
